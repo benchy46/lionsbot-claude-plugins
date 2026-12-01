@@ -14,10 +14,13 @@ Needs [Node.js](https://nodejs.org/en/download) 18+. Windows only (it starts the
 ```bash
 claude plugin marketplace add benchy46/lionsbot-claude-plugins
 claude plugin install plm@lionsbot
+npx -y plm-upload-mcp@latest login
 ```
 
-The install asks for your **PLM email and password** (your hub login, not your Google or Microsoft one).
-The password goes into the Windows credential store, and every upload is attributed to you.
+The install itself never asks for the login, and Claude Code skips the PLM server until it has one: the third line asks
+for your **PLM email and password** (your hub login, not your Google or Microsoft one), checks them and saves them
+into the plugin. Run it again to change them, then restart Claude Code. Every upload is attributed to you.
+In the desktop app's Code tab: + › Plugins › Add plugin › plm, then run the third line in a terminal and restart.
 Added the server by hand before (`claude mcp add plm-upload …`)? Remove that copy:
 `claude mcp remove plm-upload -s user`.
 

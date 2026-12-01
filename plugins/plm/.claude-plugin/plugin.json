@@ -1,6 +1,6 @@
 {
   "name": "plm",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "The LionsBot PLM in Claude: read SKU folders, component metadata, drawing-extracted metadata and BOMs; upload SolidWorks STEP/PDF exports to a SKU, create Drive folders and uprev staging prototypes. Signs in as you (your hub / PLM login).",
   "author": {
     "name": "LionsBot mechanical"
@@ -16,7 +16,7 @@
     "password": {
       "type": "string",
       "title": "PLM password",
-      "description": "Your hub / PLM password (not your Google or Microsoft one). Kept in the Windows credential store.",
+      "description": "Your hub / PLM password (not your Google or Microsoft one). Set both with: npx -y plm-upload-mcp@latest login",
       "required": true,
       "sensitive": true
     }
