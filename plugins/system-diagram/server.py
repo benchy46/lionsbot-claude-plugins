@@ -35,13 +35,13 @@ def login() -> dict:
     """a hub access token for HUB_EMAIL / HUB_PASSWORD, signed in again shortly before it expires (tokens last an hour)."""
     if _session.get("exp", 0) > time.time() + 60: return _session
     email, pw = os.environ.get("HUB_EMAIL", "").strip(), os.environ.get("HUB_PASSWORD", "")
-    if not (email and pw): raise RuntimeError("not signed in: set your hub email + password in /plugin > Installed > system-diagram > Configure options")
+    if not (email and pw): raise RuntimeError("not signed in: run  uv run https://raw.githubusercontent.com/benchy46/lionsbot-claude-plugins/main/plugins/system-diagram/server.py login")
     req = urllib.request.Request(URL + "/auth/v1/token?grant_type=password", json.dumps({"email": email, "password": pw}).encode(),
                                  {"apikey": ANON_KEY, "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=30) as r: t = json.loads(r.read())
     except urllib.error.HTTPError as e:
-        raise RuntimeError(f"hub sign-in failed for {email} ({e.code}): check the email + password in /plugin > Installed > system-diagram > Configure options") from None
+        raise RuntimeError(f"hub sign-in failed for {email} ({e.code}): set it again with  uv run https://raw.githubusercontent.com/benchy46/lionsbot-claude-plugins/main/plugins/system-diagram/server.py login") from None
     _session.update(token=t["access_token"], uid=t["user"]["id"], exp=time.time() + t.get("expires_in", 3600))
     return _session
 
@@ -440,5 +440,24 @@ def import_miro(board: str, title: str = "", mapping: dict[str, str] = {}, unmat
     return import_graph(nodes, links, title.strip() or f"Miro {(m.group(1) if m else board).strip()}", mapping, unmatched, apply, f"Miro board {board.strip()}")
 
 
+def save_login() -> int:
+    """`uv run <server.py URL> login`: ask for the hub login (password hidden), check it, save it into the plugin.
+    `claude plugin install` never asks for a plugin's options, and Claude Code skips this server until they are set."""
+    import getpass, subprocess
+    email = os.environ["HUB_EMAIL"] = input("Hub email (your @lionsbot.com hub login): ").strip()
+    pw = os.environ["HUB_PASSWORD"] = getpass.getpass("Hub password (not your Google or Microsoft one): ")
+    try: login()
+    except RuntimeError: print("x The hub refused that login. Nothing was saved: run this again."); return 1
+    r = subprocess.run("claude plugin configure system-diagram@lionsbot --values-stdin", shell=True, capture_output=True, encoding="utf-8", errors="replace",
+                       input=json.dumps({"email": email, "password": pw}))   # options left out (miro_token) keep their values
+    if r.returncode:
+        print(f"x Signed in, but saving it into the plugin failed: {(r.stderr or r.stdout).strip()}\n"
+              "Install the plugin first: claude plugin install system-diagram@lionsbot"); return 1
+    print(f"OK Signed in to the hub as {email} and saved into the system-diagram plugin. Restart Claude Code (or the desktop app) to load it.")
+    return 0
+
+
 if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["login"]: sys.exit(save_login())
     mcp.run()

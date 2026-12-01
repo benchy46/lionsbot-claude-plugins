@@ -18,12 +18,14 @@ Needs [uv](https://docs.astral.sh/uv/) (`winget install --id=astral-sh.uv -e`).
 ```bash
 claude plugin marketplace add benchy46/lionsbot-claude-plugins
 claude plugin install system-diagram@lionsbot
+uv run https://raw.githubusercontent.com/benchy46/lionsbot-claude-plugins/main/plugins/system-diagram/server.py login
 ```
 
-The install asks for your **hub email and password** (the login for hub.mechanical.lionsbot.app,
-not your Google or Microsoft one). The password goes into the Windows credential store. Every
-component you import is saved as you. Change the login later: `/plugin` > Installed > system-diagram >
-Configure options.
+The install itself never asks for the login, and Claude Code skips the server until it has one: the third line asks
+for your **hub email and password** (the login for hub.mechanical.lionsbot.app, not your Google or Microsoft one),
+checks them and saves them into the plugin. Run it again to change them, then restart Claude Code. Every component
+you import is saved as you. In the desktop app's Code tab: + › Plugins › Add plugin › system-diagram, then run the
+third line in a terminal and restart.
 
 ## Use
 
