@@ -16,6 +16,9 @@ Claude Code plugin for the LionsBot MCP, the npm package
 The cross-app reads (`find`, `dossier`, `connections`, `robot`, `lookup`, `guide`, `file`) come from the read-only
 unified MCP (mcp.mechanical.lionsbot.app), called with your own sign-in. PLM uploads read your SolidWorks STEP / PDF
 exports straight off disk; an uprev whose drawing still shows the old SKU/REV stops and asks first.
+It also imports a datasheet into the ECDB (`ecdb_read_datasheet`, then `ecdb_create_component`) and a draw.io or Miro
+board as a new diagram (`diagram_import_drawio`, `diagram_import_miro`); it replaced the `system-diagram` plugin.
+Miro needs the optional **Miro access token** (`/plugin` > Installed > plm > Configure options).
 
 ## Install
 
