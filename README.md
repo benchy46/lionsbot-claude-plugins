@@ -6,8 +6,8 @@ what your account can.
 
 | Plugin | What it does | Needs |
 |---|---|---|
-| `system-diagram` | Import a component datasheet into the System Wiring Diagram's component database (ECDB): photo, MPN, wires / terminals / connectors with every pin's function. New parts have no ID until a person assigns one. | [uv](https://docs.astral.sh/uv/) |
-| `plm` | Read the PLM (SKU folders, metadata, BOMs) upload STEP / PDF exports to a SKU, create Drive folders, uprev staging prototypes. | [Node.js](https://nodejs.org/en/download) 18+ |
+| `system-diagram` | Import a component datasheet into the System Wiring Diagram's component database (ECDB): photo, MPN, wires / terminals / connectors with every pin's function, or a draw.io / Miro drawing as a new diagram. New parts have no ID until a person assigns one. | [uv](https://docs.astral.sh/uv/) |
+| `plm` | The LionsBot MCP (npm `plm-upload-mcp`): one install reads and writes the PLM, System Wiring Diagram, ECDB, Loom, NEXUS and MOCS, with your rights in each app, plus the cross-app reads (`find`, `dossier`, `lookup`, …). | [Node.js](https://nodejs.org/en/download) 18+ |
 
 ## Install (Claude Code)
 

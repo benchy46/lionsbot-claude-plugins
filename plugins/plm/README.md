@@ -1,11 +1,21 @@
-# plm
+# plm: the LionsBot MCP
 
-Claude Code plugin for the LionsBot PLM (plm.mechanical.lionsbot.app). It wraps the npm package
-[`plm-upload-mcp`](https://www.npmjs.com/package/plm-upload-mcp): read SKU folders, component metadata,
-drawing-extracted metadata and BOMs; upload SolidWorks STEP / PDF exports to a SKU's Drive folder (a drawing PDF is
-read into the part, like an upload in the PLM); create a SKU's Drive folder; and uprev a staging prototype
-(`MNT-1234-X1` → `X2`) with its new drawing and STEP. An uprev whose drawing still shows the old SKU/REV stops and
-asks first.
+Claude Code plugin for the LionsBot MCP, the npm package
+[`plm-upload-mcp`](https://www.npmjs.com/package/plm-upload-mcp). One install reads and writes every LionsBot app as
+**you**, with **your rights in each app**:
+
+| App | Reads | Writes | Who may write |
+|---|---|---|---|
+| PLM | SKU folders, metadata, BOMs | upload files, folders, components, uprev, approve legacy | PLM Permissions page |
+| System Wiring Diagram | `diagram_read` | `diagram_create`, `diagram_edit`, `diagram_undo`, `diagram_save_version` | hub Permissions: Edit diagrams + Edit diagrams via Claude |
+| ECDB | `find`, `dossier`, `lookup` | `ecdb_create_component`, `ecdb_update_component`, `ecdb_assign_id` | hub Permissions: Create components, Unlock components, Assign IDs |
+| Loom | `loom_read` | `loom_edit_slides` | your Loom role: editor, admin or owner (same email as your hub login) |
+| NEXUS | `find`, `lookup` | `nexus_save_connector`, `nexus_save_pcb_connector`, `nexus_set_mate` | your NEXUS role: editor, admin or owner (same email) |
+| MOCS | `mocs_*` | `mocs_*` (models, views, metadata, BOM links) | any signed-in user |
+
+The cross-app reads (`find`, `dossier`, `connections`, `robot`, `lookup`, `guide`, `file`) come from the read-only
+unified MCP (mcp.mechanical.lionsbot.app), called with your own sign-in. PLM uploads read your SolidWorks STEP / PDF
+exports straight off disk; an uprev whose drawing still shows the old SKU/REV stops and asks first.
 
 ## Install
 
@@ -30,4 +40,5 @@ Added the server by hand before (`claude mcp add plm-upload …`)? Remove that c
 claude plugin marketplace update lionsbot
 ```
 
-Then restart Claude Code. The server starts as `plm-upload-mcp@latest`, so each start picks up a new npm release.
+Then restart Claude Code. The server starts as `plm-upload-mcp@latest`, so each start picks up a new npm release
+(an install from before the other apps were added gets them on its next restart, no step).
