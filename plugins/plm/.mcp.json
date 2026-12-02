@@ -5,7 +5,8 @@
       "args": ["/c", "npx", "-y", "plm-upload-mcp@latest"],
       "env": {
         "PLM_EMAIL": "${user_config.email}",
-        "PLM_PASSWORD": "${user_config.password}"
+        "PLM_PASSWORD": "${user_config.password}",
+        "MIRO_TOKEN": "${user_config.miro_token}"
       }
     }
   }

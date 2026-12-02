@@ -1,6 +1,6 @@
 {
   "name": "plm",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "The LionsBot MCP in Claude: one install reads and writes the PLM, System Wiring Diagram, ECDB, Loom, NEXUS and MOCS (PLM uploads and uprev, diagram edits, ECDB components, Loom slides, NEXUS connectors, MOCS models), plus the cross-app reads. Signs in as you (your hub / PLM login) and acts with your rights in each app.",
   "author": {
     "name": "LionsBot mechanical"
@@ -18,6 +18,13 @@
       "title": "PLM password",
       "description": "Your hub / PLM password (not your Google or Microsoft one). Set both with: npx -y plm-upload-mcp@latest login",
       "required": true,
+      "sensitive": true
+    },
+    "miro_token": {
+      "type": "string",
+      "title": "Miro access token (optional)",
+      "description": "Only for importing Miro boards into a System Wiring Diagram: an access token from a Miro developer app installed on your Miro team (Profile settings > Your apps; boards:read is enough). Leave blank otherwise.",
+      "required": false,
       "sensitive": true
     }
   }
