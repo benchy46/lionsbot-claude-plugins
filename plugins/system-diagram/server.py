@@ -2,11 +2,11 @@
 # requires-python = ">=3.11"
 # dependencies = ["mcp>=1.2,<2", "pymupdf>=1.24,<2"]
 # ///
-"""system-diagram MCP server (stdio): turn a component datasheet into a new ECDB component (component_types, the parts
+"""system-diagram MCP server (stdio): turn a component datasheet into a new Astac component (component_types, the parts
 library behind the hub's System Wiring Diagram) — name, MPN, product photo, and its wires / terminals / built-in
 connectors with every pin's function.
 
-Add-only: a new row lands WITHOUT an ECDB ID (a person presses Assign ID in the ECDB) and existing rows are never touched.
+Add-only: a new row lands WITHOUT an Astac ID (a person presses Assign ID in Astac) and existing rows are never touched.
 Signs in as the user (their hub login), so every write is theirs and the database's own access rules apply.
 Run: uv run --script server.py   (env: HUB_EMAIL, HUB_PASSWORD; optional HUB_URL, HUB_ANON_KEY)."""
 import os, re, json, time, uuid, hashlib, collections, urllib.request, urllib.error, urllib.parse, html, base64, zlib, statistics
@@ -154,8 +154,8 @@ def read_datasheet(pdf_path: str, pages: str = "1-8") -> list:
 def create_component(name: str, category: str = "Electrical", manufacturer: str = "", mpn: str = "", model_number: str = "",
                      wires: list[Wire] = [], terminals: list[str] = [], connectors: list[Connector] = [],
                      image: str = "", datasheet_path: str = "", properties: dict[str, str] = {}, apply: bool = False) -> list:
-    """Create a NEW component in the ECDB (the System Wiring Diagram's parts library) from a datasheet, WITHOUT an ECDB ID —
-    a person presses Assign ID in the ECDB once they have checked it. Existing components are never modified.
+    """Create a NEW component in Astac (the System Wiring Diagram's parts library) from a datasheet, WITHOUT an Astac ID —
+    a person presses Assign ID in Astac once they have checked it. Existing components are never modified.
 
     Fill every way the part connects, as its datasheet shows it (any mix):
     - wires: flying leads, each with its function + colour (+ optional group = the plug they share)
@@ -169,12 +169,12 @@ def create_component(name: str, category: str = "Electrical", manufacturer: str 
     apply=False (default) is a PREVIEW: nothing is written; it returns the row, the chosen photo, duplicates, and what
     still blocks Assign ID. Show the user the preview, then call again with apply=True to insert it."""
     if not name.strip(): raise ValueError("name is required")
-    mpn = mpn.strip() or model_number.strip()   # the ECDB keeps model_number empty: it is the part number
+    mpn = mpn.strip() or model_number.strip()   # Astac keeps model_number empty: it is the part number
     if not (wires or terminals or connectors): raise ValueError("give at least one of wires, terminals or connectors")
     for c in connectors:
         if not c.pins: raise ValueError(f"connector '{c.name}' has no pins: list each pin's function ('' if the datasheet names none)")
     cid = str(uuid.uuid4())
-    rid = lambda: uuid.uuid4().hex[:8]   # same 8-char ids the ECDB editor makes
+    rid = lambda: uuid.uuid4().hex[:8]   # same 8-char ids the Astac editor makes
     groups = {g: rid() for g in dict.fromkeys(w.group.strip() for w in wires) if g}
     pins = [{"id": f"{cid}-p{i}", "name": w.function.strip(), "color": colour(w.colour), **({"group": groups[w.group.strip()]} if w.group.strip() else {})}
             for i, w in enumerate(wires)]
@@ -208,7 +208,7 @@ def create_component(name: str, category: str = "Electrical", manufacturer: str 
             if img: call(f"/storage/v1/object/{BUCKET}/{path}", method="DELETE")   # no orphan photo when the insert is refused
             raise
         result["applied"] = True
-        result["next"] = "Inserted with No ID. Open the hub > System Wiring Diagram > Component Database, check it, then press Assign ID."
+        result["next"] = "Inserted with No ID. Open the hub > System Wiring Diagram > Astac, check it, then press Assign ID."
     out: list = [json.dumps(result, ensure_ascii=False, indent=1)]
     if img: out.append(Image(data=img, format="jpeg" if ext == "jpg" else ext))
     return out
@@ -306,7 +306,7 @@ def match(label: str, nid: str, rows: list[dict], mapping: dict[str, str]) -> tu
     if want:
         if want.lower() in ("skip", "splice"): return None, want.lower(), []
         row = by_eid.get(want.upper()) or next((r for r in rows if key(r["name"]) == key(want)), None)
-        if not row: raise ValueError(f"mapping '{label or nid}' -> '{want}': no ECDB component has that ID or name")
+        if not row: raise ValueError(f"mapping '{label or nid}' -> '{want}': no Astac component has that ID or name")
         return row, "mapping", []
     eid = re.search(r"\bE\d{6}\b", label, re.I)
     if eid and eid.group().upper() in by_eid: return by_eid[eid.group().upper()], "id", []
@@ -407,21 +407,21 @@ def import_graph(nodes: list[dict], links: list[dict], title: str, mapping: dict
     result = {"applied": False, "source": source, "title": title, "boxes": boxes, "wires": wires,
               "summary": f"{len(out_nodes)} of {len(nodes)} boxes placed, {len(out_edges)} of {len(links)} links wired"}
     if apply:
-        if not out_nodes: raise ValueError("nothing to import: no box matched an ECDB component (see the preview's candidates and use mapping)")
+        if not out_nodes: raise ValueError("nothing to import: no box matched an Astac component (see the preview's candidates and use mapping)")
         pid = str(uuid.uuid4())
         call("/rest/v1/projects", json.dumps({"id": pid, "owner_id": login()["uid"], "title": title, "nodes": out_nodes, "edges": out_edges}).encode(), "POST", extra={"Prefer": "return=minimal"})
-        result.update(applied=True, projectId=pid, next=f"Created. Open the hub > System Wiring Diagram > '{title}'. Wires without a pin caption took the first free pin in ECDB order: check them in the Wires tab. Skipped boxes can be dragged in from the library.")
+        result.update(applied=True, projectId=pid, next=f"Created. Open the hub > System Wiring Diagram > '{title}'. Wires without a pin caption took the first free pin in Astac order: check them in the Wires tab. Skipped boxes can be dragged in from the library.")
     return json.dumps(result, ensure_ascii=False, indent=1)
 
 
 @mcp.tool()
 def import_drawio(path: str, title: str = "", page: int = 1, mapping: dict[str, str] = {}, unmatched: str = "skip", apply: bool = False) -> str:
-    """Import a diagram drawn in draw.io (diagrams.net) as a NEW System Wiring Diagram project: each box becomes the ECDB component it
+    """Import a diagram drawn in draw.io (diagrams.net) as a NEW System Wiring Diagram project: each box becomes the Astac component it
     names, each line between two boxes a single-core wire. path = a local .drawio / .xml file (compressed or plain); page = 1-based.
-    A box matches by an ECDB ID in its text ('E000012'), else its exact component name, part number or model number, else a unique
+    A box matches by an Astac ID in its text ('E000012'), else its exact component name, part number or model number, else a unique
     partial name. mapping = corrections: box text (or cell id) -> 'E000012' | a component name | 'splice' | 'skip'. unmatched = 'skip'
     (default) or 'splice' (keep an unmatched box that has lines as a splice node named after it). A line caption naming a pin function
-    ('GND', 'J3.4') picks that pin; otherwise the first free pin in ECDB order.
+    ('GND', 'J3.4') picks that pin; otherwise the first free pin in Astac order.
     apply=False (default) is a PREVIEW: nothing is written; it lists every box with what it became (candidates for the unmatched ones)
     and every wire. Show it to the user, fix the mapping, then call again with apply=True to create the project (as you)."""
     if not os.path.isfile(path): raise FileNotFoundError(path)
@@ -432,7 +432,7 @@ def import_drawio(path: str, title: str = "", page: int = 1, mapping: dict[str, 
 @mcp.tool()
 def import_miro(board: str, title: str = "", mapping: dict[str, str] = {}, unmatched: str = "skip", apply: bool = False) -> str:
     """Import a Miro board (its URL or board id) as a NEW System Wiring Diagram project: shapes, sticky notes, text and cards become the
-    ECDB components they name, connectors become single-core wires (a caption naming a pin function picks that pin). Needs a Miro
+    Astac components they name, connectors become single-core wires (a caption naming a pin function picks that pin). Needs a Miro
     access token in the plugin options (from a Miro developer app installed on your team; boards:read is enough). Matching, mapping,
     unmatched and apply work exactly as in import_drawio: preview first, then apply=True."""
     nodes, links = read_miro(board)

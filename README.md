@@ -6,7 +6,7 @@ what your account can.
 
 | Plugin | What it does | Needs |
 |---|---|---|
-| `plm` | The LionsBot MCP (npm `plm-upload-mcp`): one install reads and writes the PLM, System Wiring Diagram, ECDB, Loom, NEXUS and MOCS, with your rights in each app, plus the cross-app reads (`find`, `dossier`, `lookup`, …). | [Node.js](https://nodejs.org/en/download) 18+ |
+| `plm` | The LionsBot MCP (npm `plm-upload-mcp`): one install reads and writes the PLM, System Wiring Diagram, Astac, Loom, NEXUS and MOCS, with your rights in each app, plus the cross-app reads (`find`, `dossier`, `lookup`, …). | [Node.js](https://nodejs.org/en/download) 18+ |
 
 ## Install (Claude Code)
 

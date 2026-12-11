@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "lionsbot",
-  "description": "LionsBot mechanical team plugins for Claude Code: plm is the LionsBot MCP, one install for every app (PLM, System Wiring Diagram, ECDB, Loom, NEXUS, MOCS), signed in with your own hub login.",
+  "description": "LionsBot mechanical team plugins for Claude Code: plm is the LionsBot MCP, one install for every app (PLM, System Wiring Diagram, Astac, Loom, NEXUS, MOCS), signed in with your own hub login.",
   "owner": {
     "name": "LionsBot mechanical"
   },
@@ -14,7 +14,7 @@
     },
     {
       "name": "plm",
-      "description": "The LionsBot MCP: one install reads and writes the PLM, System Wiring Diagram, ECDB, Loom, NEXUS and MOCS with your own login and your rights in each app, plus the cross-app reads (find, dossier, lookup). After installing, run npx -y plm-upload-mcp@latest login once to set your hub / PLM login. MCP server (npm plm-upload-mcp).",
+      "description": "The LionsBot MCP: one install reads and writes the PLM, System Wiring Diagram, Astac, Loom, NEXUS and MOCS with your own login and your rights in each app, plus the cross-app reads (find, dossier, lookup). After installing, run npx -y plm-upload-mcp@latest login once to set your hub / PLM login. MCP server (npm plm-upload-mcp).",
       "source": "./plugins/plm",
       "category": "productivity"
     }

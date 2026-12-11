@@ -1,4 +1,4 @@
-"""Self-check for the draw.io / Miro import (no network: the ECDB rows and the Miro API are stubbed).
+"""Self-check for the draw.io / Miro import (no network: the Astac rows and the Miro API are stubbed).
 Run from this folder:  uv run --no-project --with "mcp>=1.2,<2" --with pymupdf python test_import.py"""
 import base64, json, os, tempfile, urllib.parse, zlib
 import server
@@ -64,7 +64,7 @@ assert not calls or all(c[0] == "GET" for c in calls)
 calls.clear()
 try:
     server.import_graph(nodes, links, "T", {"PSU": "nope"}, "splice", False, "test"); assert False
-except ValueError as e: assert "no ECDB component" in str(e)
+except ValueError as e: assert "no Astac component" in str(e)
 out = json.loads(server.import_graph(nodes, links, "T", {"PSU": "E000050", "t": "skip"}, "splice", True, "test"))
 assert out["applied"] and out["summary"] == "4 of 5 boxes placed, 3 of 4 links wired", out["summary"]
 b = {x["box"]: x for x in out["boxes"]}

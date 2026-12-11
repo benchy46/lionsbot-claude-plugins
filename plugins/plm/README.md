@@ -8,7 +8,7 @@ Claude Code plugin for the LionsBot MCP, the npm package
 |---|---|---|---|
 | PLM | SKU folders, metadata, BOMs | upload files, folders, components, uprev, approve legacy | PLM Permissions page |
 | System Wiring Diagram | `diagram_read` | `diagram_create`, `diagram_edit`, `diagram_undo`, `diagram_save_version` | hub Permissions: Edit diagrams + Edit diagrams via Claude |
-| ECDB | `find`, `dossier`, `lookup` | `ecdb_create_component`, `ecdb_update_component`, `ecdb_assign_id` | hub Permissions: Create components, Unlock components, Assign IDs |
+| Astac (the Electrical Component Database) | `find`, `dossier`, `lookup` | `ecdb_create_component`, `ecdb_update_component`, `ecdb_assign_id` | hub Permissions: Create components, Unlock components, Assign IDs |
 | Loom | `loom_read` | `loom_edit_slides` | your Loom role: editor, admin or owner (same email as your hub login) |
 | NEXUS | `find`, `lookup` | `nexus_save_connector`, `nexus_save_pcb_connector`, `nexus_set_mate` | your NEXUS role: editor, admin or owner (same email) |
 | MOCS | `mocs_*` | `mocs_*` (models, views, metadata, BOM links) | any signed-in user |
@@ -16,7 +16,7 @@ Claude Code plugin for the LionsBot MCP, the npm package
 The cross-app reads (`find`, `dossier`, `connections`, `robot`, `lookup`, `guide`, `file`) come from the read-only
 unified MCP (mcp.mechanical.lionsbot.app), called with your own sign-in. PLM uploads read your SolidWorks STEP / PDF
 exports straight off disk; an uprev whose drawing still shows the old SKU/REV stops and asks first.
-It also imports a datasheet into the ECDB (`ecdb_read_datasheet`, then `ecdb_create_component`) and a draw.io or Miro
+It also imports a datasheet into Astac (`ecdb_read_datasheet`, then `ecdb_create_component`) and a draw.io or Miro
 board as a new diagram (`diagram_import_drawio`, `diagram_import_miro`); it replaced the `system-diagram` plugin.
 Miro needs the optional **Miro access token** (`/plugin` > Installed > plm > Configure options).
 
