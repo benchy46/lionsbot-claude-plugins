@@ -6,7 +6,7 @@ what your account can.
 
 | Plugin | What it does | Needs |
 |---|---|---|
-| `plm` | The LionsBot MCP (npm `plm-upload-mcp`): one install reads and writes the PLM, System Wiring Diagram, Astac, Loom, NEXUS and MOCS, with your rights in each app, plus the cross-app reads (`find`, `dossier`, `lookup`, …). | [Node.js](https://nodejs.org/en/download) 18+ |
+| `plm` | The LionsBot MCP (npm `plm-upload-mcp`): one install reads and writes the PLM, ANLET, Astac, Loom, NEXUS and MOCS, with your rights in each app, plus the cross-app reads (`find`, `dossier`, `lookup`, …). | [Node.js](https://nodejs.org/en/download) 18+ |
 
 ## Install (Claude Code)
 
@@ -33,4 +33,4 @@ Update to the latest version: `claude plugin marketplace update lionsbot`.
 plugin's **Miro access token**, `/plugin` > Installed > plm > Configure options). Had it installed? `claude plugin uninstall system-diagram@lionsbot`.
 
 Plugins run in Claude Code only (terminal, IDE, desktop Code tab), not in Claude Desktop chat or claude.ai.
-Step-by-step pages: the hub's System Wiring Diagram > **MCP**, and the PLM's **PLM MCP** page.
+Step-by-step pages: the hub's ANLET > **MCP**, and the PLM's **PLM MCP** page.

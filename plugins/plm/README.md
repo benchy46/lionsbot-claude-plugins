@@ -7,7 +7,7 @@ Claude Code plugin for the LionsBot MCP, the npm package
 | App | Reads | Writes | Who may write |
 |---|---|---|---|
 | PLM | SKU folders, metadata, BOMs | upload files, folders, components, uprev, approve legacy | PLM Permissions page |
-| System Wiring Diagram | `diagram_read` | `diagram_create`, `diagram_edit`, `diagram_undo`, `diagram_save_version` | hub Permissions: Edit diagrams + Edit diagrams via Claude |
+| ANLET | `diagram_read` | `diagram_create`, `diagram_edit`, `diagram_undo`, `diagram_save_version` | hub Permissions: Edit diagrams + Edit diagrams via Claude |
 | Astac (the Electrical Component Database) | `find`, `dossier`, `lookup` | `ecdb_create_component`, `ecdb_update_component`, `ecdb_assign_id` | hub Permissions: Create components, Unlock components, Assign IDs |
 | Loom | `loom_read` | `loom_edit_slides` | your Loom role: editor, admin or owner (same email as your hub login) |
 | NEXUS | `find`, `lookup` | `nexus_save_connector`, `nexus_save_pcb_connector`, `nexus_set_mate` | your NEXUS role: editor, admin or owner (same email) |

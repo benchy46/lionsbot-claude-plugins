@@ -3,7 +3,7 @@
 # dependencies = ["mcp>=1.2,<2", "pymupdf>=1.24,<2"]
 # ///
 """system-diagram MCP server (stdio): turn a component datasheet into a new Astac component (component_types, the parts
-library behind the hub's System Wiring Diagram) — name, MPN, product photo, and its wires / terminals / built-in
+library behind the hub's ANLET) — name, MPN, product photo, and its wires / terminals / built-in
 connectors with every pin's function.
 
 Add-only: a new row lands WITHOUT an Astac ID (a person presses Assign ID in Astac) and existing rows are never touched.
@@ -154,7 +154,7 @@ def read_datasheet(pdf_path: str, pages: str = "1-8") -> list:
 def create_component(name: str, category: str = "Electrical", manufacturer: str = "", mpn: str = "", model_number: str = "",
                      wires: list[Wire] = [], terminals: list[str] = [], connectors: list[Connector] = [],
                      image: str = "", datasheet_path: str = "", properties: dict[str, str] = {}, apply: bool = False) -> list:
-    """Create a NEW component in Astac (the System Wiring Diagram's parts library) from a datasheet, WITHOUT an Astac ID —
+    """Create a NEW component in Astac (ANLET's parts library) from a datasheet, WITHOUT an Astac ID —
     a person presses Assign ID in Astac once they have checked it. Existing components are never modified.
 
     Fill every way the part connects, as its datasheet shows it (any mix):
@@ -208,13 +208,13 @@ def create_component(name: str, category: str = "Electrical", manufacturer: str 
             if img: call(f"/storage/v1/object/{BUCKET}/{path}", method="DELETE")   # no orphan photo when the insert is refused
             raise
         result["applied"] = True
-        result["next"] = "Inserted with No ID. Open the hub > System Wiring Diagram > Astac, check it, then press Assign ID."
+        result["next"] = "Inserted with No ID. Open the hub > ANLET > Astac, check it, then press Assign ID."
     out: list = [json.dumps(result, ensure_ascii=False, indent=1)]
     if img: out.append(Image(data=img, format="jpeg" if ext == "jpg" else ext))
     return out
 
 
-# ── Diagram import: a draw.io page or a Miro board → a new System Wiring Diagram project ───────────────────────────────
+# ── Diagram import: a draw.io page or a Miro board → a new ANLET project ───────────────────────────────
 # Both readers hand import_graph the same thing: boxes [{id, label, x, y, w, h}] (top-left, source px) + links [{id, source, target, label}].
 HEX = {"bk": "#000000", "bn": "#c2803a", "rd": "#ef4444", "or": "#f97316", "ye": "#eab308", "gn": "#22c55e", "bu": "#3b82f6", "vt": "#8b5cf6",
        "gy": "#cbd5e1", "wh": "#e2e8f0", "pk": "#f472b6", "tq": "#2dd4bf", "tr": "#f8fafc"}   # iecColours.ts; the diagram page re-derives strokes on load anyway
@@ -410,13 +410,13 @@ def import_graph(nodes: list[dict], links: list[dict], title: str, mapping: dict
         if not out_nodes: raise ValueError("nothing to import: no box matched an Astac component (see the preview's candidates and use mapping)")
         pid = str(uuid.uuid4())
         call("/rest/v1/projects", json.dumps({"id": pid, "owner_id": login()["uid"], "title": title, "nodes": out_nodes, "edges": out_edges}).encode(), "POST", extra={"Prefer": "return=minimal"})
-        result.update(applied=True, projectId=pid, next=f"Created. Open the hub > System Wiring Diagram > '{title}'. Wires without a pin caption took the first free pin in Astac order: check them in the Wires tab. Skipped boxes can be dragged in from the library.")
+        result.update(applied=True, projectId=pid, next=f"Created. Open the hub > ANLET > '{title}'. Wires without a pin caption took the first free pin in Astac order: check them in the Wires tab. Skipped boxes can be dragged in from the library.")
     return json.dumps(result, ensure_ascii=False, indent=1)
 
 
 @mcp.tool()
 def import_drawio(path: str, title: str = "", page: int = 1, mapping: dict[str, str] = {}, unmatched: str = "skip", apply: bool = False) -> str:
-    """Import a diagram drawn in draw.io (diagrams.net) as a NEW System Wiring Diagram project: each box becomes the Astac component it
+    """Import a diagram drawn in draw.io (diagrams.net) as a NEW ANLET project: each box becomes the Astac component it
     names, each line between two boxes a single-core wire. path = a local .drawio / .xml file (compressed or plain); page = 1-based.
     A box matches by an Astac ID in its text ('E000012'), else its exact component name, part number or model number, else a unique
     partial name. mapping = corrections: box text (or cell id) -> 'E000012' | a component name | 'splice' | 'skip'. unmatched = 'skip'
@@ -431,7 +431,7 @@ def import_drawio(path: str, title: str = "", page: int = 1, mapping: dict[str, 
 
 @mcp.tool()
 def import_miro(board: str, title: str = "", mapping: dict[str, str] = {}, unmatched: str = "skip", apply: bool = False) -> str:
-    """Import a Miro board (its URL or board id) as a NEW System Wiring Diagram project: shapes, sticky notes, text and cards become the
+    """Import a Miro board (its URL or board id) as a NEW ANLET project: shapes, sticky notes, text and cards become the
     Astac components they name, connectors become single-core wires (a caption naming a pin function picks that pin). Needs a Miro
     access token in the plugin options (from a Miro developer app installed on your team; boards:read is enough). Matching, mapping,
     unmatched and apply work exactly as in import_drawio: preview first, then apply=True."""

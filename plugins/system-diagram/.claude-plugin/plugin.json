@@ -1,7 +1,7 @@
 {
   "name": "system-diagram",
   "version": "1.3.0",
-  "description": "RETIRED: install plm@lionsbot instead (the LionsBot MCP does all of this now) and remove this one with claude plugin uninstall system-diagram@lionsbot. Was: System Wiring Diagram tools: import a component datasheet into Astac (photo, MPN, wires / terminals / built-in connectors with every pin's function; no ID — a person assigns it), and import a diagram drawn in draw.io or Miro as a new wiring-diagram project (boxes → Astac components, lines → wires). Signs in as you (your hub login).",
+  "description": "RETIRED: install plm@lionsbot instead (the LionsBot MCP does all of this now) and remove this one with claude plugin uninstall system-diagram@lionsbot. Was: ANLET tools: import a component datasheet into Astac (photo, MPN, wires / terminals / built-in connectors with every pin's function; no ID — a person assigns it), and import a diagram drawn in draw.io or Miro as a new wiring-diagram project (boxes → Astac components, lines → wires). Signs in as you (your hub login).",
   "author": {
     "name": "LionsBot mechanical"
   },
